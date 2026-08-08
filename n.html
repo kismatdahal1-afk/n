@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For My Dosttt 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS — edit colors here, everything else follows
+     ============================================================ */
+  :root{
+    --pink-bg:#FFEEF3;
+    --pink-blush:#FFD9E4;
+    --pink-baby:#FFE7EF;
+    --cream:#FFFBF8;
+    --pink-accent:#F2789F;
+    --pink-deep:#E4638B;
+    --lavender:#DCCEF2;
+    --text-dark:#6B4256;
+    --text-soft:#9C7186;
+    --shadow-pink: 0 20px 60px -20px rgba(228,99,139,0.35);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{
+    width:100%; overflow-x:hidden;
+    background:var(--pink-bg);
+    font-family:'Poppins', sans-serif;
+    color:var(--text-dark);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .handwritten{ font-family:'Dancing Script', cursive; }
+
+  /* ============================================================
+     BACKGROUND — soft animated gradient + floating particles
+     ============================================================ */
+  .bg-gradient{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(circle at 20% 20%, var(--pink-blush) 0%, transparent 45%),
+      radial-gradient(circle at 80% 15%, var(--lavender) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, var(--pink-baby) 0%, transparent 50%),
+      var(--pink-bg);
+    background-size: 200% 200%;
+    animation: gradientDrift 18s ease-in-out infinite;
+  }
+  @keyframes gradientDrift{
+    0%,100%{ background-position: 0% 0%; }
+    50%{ background-position: 100% 60%; }
+  }
+
+  #particleLayer{
+    position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;
+  }
+  .particle{
+    position:absolute; bottom:-10%; opacity:0;
+    animation-name: floatUp; animation-timing-function: ease-in;
+    animation-fill-mode: forwards; will-change: transform, opacity;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity:0; }
+    10%{ opacity:0.85; }
+    85%{ opacity:0.6; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift,20px)) rotate(25deg) scale(1); opacity:0; }
+  }
+
+  /* ============================================================
+     PAGE 1 — appreciation surprise
+     ============================================================ */
+  .page{
+    position:relative; z-index:2;
+    min-height:100svh; width:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 8vh 5vw 6vh;
+    text-align:center;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .page.hidden{ display:none; }
+  .page.fading-out{ opacity:0; transform: scale(0.97); pointer-events:none; }
+  .page.fading-in{ animation: pageIn 0.9s ease forwards; }
+  @keyframes pageIn{ from{ opacity:0; transform: translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+
+  .eyebrow{
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 0.25em; text-transform:uppercase;
+    color: var(--pink-deep); font-weight:500; margin-bottom: 1.2rem;
+    opacity:0.85;
+  }
+
+  /* circular text + centerpiece */
+  .circle-stage{
+    position:relative;
+    width: clamp(260px, 78vw, 420px);
+    height: clamp(260px, 78vw, 420px);
+    display:flex; align-items:center; justify-content:center;
+    margin: 0.5rem 0 2.2rem;
+  }
+  .circle-text{
+    position:absolute; inset:0;
+    animation: slowSpin 50s linear infinite;
+  }
+  @keyframes slowSpin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+  .circle-text span{
+    position:absolute; left:50%; top:50%;
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size: clamp(1rem, 3.6vw, 1.35rem);
+    color: var(--pink-deep);
+    transform-origin: 0 0;
+  }
+
+  .centerpiece{
+    position:relative; z-index:3;
+    width: 46%; height: 46%;
+    border-radius:50%;
+    background: linear-gradient(145deg, var(--cream), var(--pink-baby));
+    box-shadow: var(--shadow-pink), inset 0 0 0 6px rgba(255,255,255,0.6);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    animation: gentleFloat 5s ease-in-out infinite;
+  }
+  @keyframes gentleFloat{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-8px);} }
+  .centerpiece img{ width:100%; height:100%; object-fit:cover; }
+  .gif-fallback{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0.2rem;
+  }
+  .gif-fallback .fallback-emoji{ font-size:clamp(2.4rem,10vw,3.6rem); }
+  .gif-fallback .fallback-heart{
+    font-size: clamp(1.2rem,5vw,1.6rem);
+    animation: pulseHeart 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseHeart{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.18);} }
+
+  .surprise-caption{
+    font-family:'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    color: var(--text-dark);
+    margin-bottom: 2.4rem;
+    max-width: 24ch;
+  }
+
+  /* continue button */
+  .continue-btn{
+    position:relative;
+    border:none; cursor:pointer;
+    font-family:'Poppins', sans-serif;
+    font-weight:500; font-size: clamp(0.9rem, 3.2vw, 1rem);
+    color:#fff; letter-spacing:0.01em;
+    padding: 1rem 2.1rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+    box-shadow: 0 10px 30px -8px rgba(228,99,139,0.55);
+    animation: btnFloat 3.2s ease-in-out infinite;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  @keyframes btnFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
+  .continue-btn:hover{ transform: translateY(-9px) scale(1.03); box-shadow: 0 16px 36px -8px rgba(228,99,139,0.65); }
+  .continue-btn:active, .continue-btn.tapped{ transform: scale(0.93); }
+
+  .heart-burst{
+    position:fixed; z-index:20; pointer-events:none;
+    font-size:1.1rem;
+    animation: burstOut 0.9s ease-out forwards;
+  }
+  @keyframes burstOut{
+    0%{ opacity:1; transform: translate(0,0) scale(0.6);}
+    100%{ opacity:0; transform: translate(var(--bx,0), var(--by,-60px)) scale(1.1);}
+  }
+
+  /* ============================================================
+     PAGE 2 — personal message
+     ============================================================ */
+  .message-card{
+    position:relative;
+    width:min(560px, 90vw);
+    background: rgba(255,251,248,0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 28px;
+    padding: clamp(1.8rem, 6vw, 3rem) clamp(1.5rem, 6vw, 2.6rem);
+    box-shadow: var(--shadow-pink);
+  }
+  .message-card::before, .message-card::after{
+    content:'✨'; position:absolute; font-size:1.3rem; opacity:0.8;
+  }
+  .message-card::before{ top:-14px; left:22px; }
+  .message-card::after{ bottom:-14px; right:22px; }
+
+  .handwritten-heading{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+    color: var(--pink-deep);
+    margin-bottom: 1.4rem;
+    opacity:0; transform: translateY(10px);
+    animation: lineIn 0.7s ease forwards;
+  }
+
+  .message-lines p{
+    font-size: clamp(1rem, 4vw, 1.12rem);
+    line-height:1.75;
+    color: var(--text-dark);
+    margin-bottom: 1.1rem;
+    opacity:0; transform: translateY(14px);
+    animation: lineIn 0.8s ease forwards;
+  }
+  @keyframes lineIn{ to{ opacity:1; transform:translateY(0);} }
+
+  .final-moment{ margin-top:1.6rem; text-align:center; }
+  .final-icons{ font-size:1.1rem; letter-spacing:0.4em; margin-bottom:0.6rem; opacity:0.9; }
+  .final-line{
+    font-family:'Dancing Script', cursive;
+    font-size: clamp(1.15rem, 4.5vw, 1.35rem);
+    color: var(--text-soft);
+  }
+
+  /* music toggle (hidden unless musicUrl is set) */
+  .music-toggle{
+    position:fixed; bottom:20px; right:20px; z-index:30;
+    width:46px; height:46px; border-radius:50%; border:none;
+    background: var(--cream); box-shadow: var(--shadow-pink);
+    font-size:1.2rem; cursor:pointer;
+  }
+  .music-toggle.hidden{ display:none; }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .bg-gradient, .circle-text, .centerpiece, .continue-btn, .gif-fallback .fallback-heart{ animation:none !important; }
+    .particle{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div id="particleLayer"></div>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page" id="page1">
+  <p class="eyebrow">Thankyouuu sooo much Darling🥹</p>
+
+  <div class="circle-stage">
+    <div class="circle-text" id="circleText"></div>
+    <div class="centerpiece" id="centerpiece">
+      <img id="thankYouGif" alt="Thank you animation" style="display:none;">
+      <div class="gif-fallback" id="gifFallback">
+        <span class="fallback-emoji">🐻</span>
+        <span class="fallback-heart">💗</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="surprise-caption handwritten">for the person who makes<br>everything feel a little softer 🥹</p>
+
+  <button class="continue-btn" id="continueBtn">There’s something more for you 🥹💌</button>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page hidden" id="page2">
+  <div class="message-card">
+    <h2 class="handwritten-heading" id="heading">For My Dosttt 🥹❤️</h2>
+    <div class="message-lines" id="messageLines"></div>
+    <div class="final-moment">
+      <div class="final-icons">❤️ ✨ 🫂</div>
+      <p class="final-line handwritten" id="finalLineEl"></p>
+    </div>
+  </div>
+</section>
+
+<audio id="bgMusic" loop></audio>
+<button class="music-toggle hidden" id="musicToggle">🔈</button>
+
+<script>
+/* ============================================================
+   ✨ CUSTOMIZE YOUR SURPRISE HERE — this is the only section
+   you should need to touch ✨
+   ============================================================ */
+
+// 1. Circular text that rotates around the centerpiece on page 1
+//    (short phrase works best — it wraps in a full circle)
+const appreciationText = "PASTE APPRECIATION TEXT HERE ✨ ";
+
+// 2. Main personal message shown on page 2.
+//    Separate paragraphs with a blank line — each one reveals in turn.
+const personalMessage = `Dosttt 🥹😭❤️ thank you so much yaarrr! Yo watch ko lagi matra haina, malai yeti special feel garaideko lagi 🥹. Sachi bhannu parda, I'm sooo lucky to have you in my life. Ta mero dost matra haina, mero darling, supporter ra sabai kura ma non-judgemental person hos 🥹🫂.
+
+Mero nonsense haru sunnu dekhi liyera, malai judge nagari support gareko samma, I genuinely appreciate you so much 😭❤️. Yo watch herda harek choti tero yo sweet surprise yaad aauxa 🥹⌚️.
+
+Thank you for always being there, dosttt. Love youuu 😭🫶🏻 You're genuinely one of the best person in my life. ❤️✨`;
+
+// 3. Thank-you GIF URL — leave as "" to use the built-in cute fallback
+const thankYouGifUrl = "";
+
+// 4. Button text on page 1
+const buttonText = "There’s something more for you 🥹💌";
+
+// 5. Heading on page 2
+const headingText = "For My Dosttt 🥹❤️";
+
+// 6. Final handwritten line
+const finalLine = "Made with lots of love & appreciation 🥹🫶🏻";
+
+// 7. Optional background music — leave as "" to keep the music button hidden
+const musicUrl = "";
+
+/* ============================================================
+   Below this line is display + animation logic.
+   You don't need to edit anything past here.
+   ============================================================ */
+
+// ---- apply text customizations ----
+document.getElementById('continueBtn').textContent = buttonText;
+document.getElementById('heading').textContent = headingText;
+document.getElementById('finalLineEl').textContent = finalLine;
+
+// ---- centerpiece: gif or fallback ----
+(function setCenterpiece(){
+  const img = document.getElementById('thankYouGif');
+  const fallback = document.getElementById('gifFallback');
+  if (thankYouGifUrl && thankYouGifUrl.trim() !== "") {
+    img.onerror = () => { img.style.display = 'none'; fallback.style.display = 'flex'; };
+    img.onload = () => { img.style.display = 'block'; fallback.style.display = 'none'; };
+    img.src = thankYouGifUrl;
+  }
+})();
+
+// ---- circular text ----
+function renderCircularText(){
+  const wrap = document.getElementById('circleText');
+  wrap.innerHTML = '';
+  const text = appreciationText.trim().length ? appreciationText : " ";
+  const chars = text.split('');
+  const stageSize = wrap.parentElement.getBoundingClientRect().width;
+  const radius = stageSize / 2 - 12;
+  const angleStep = 360 / chars.length;
+  chars.forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    const angle = angleStep * i;
+    span.style.transform = `rotate(${angle}deg) translate(-50%, -${radius}px)`;
+    wrap.appendChild(span);
+  });
+}
+renderCircularText();
+window.addEventListener('resize', () => {
+  clearTimeout(window._circleResize);
+  window._circleResize = setTimeout(renderCircularText, 150);
+});
+
+// ---- floating background particles ----
+const particleLayer = document.getElementById('particleLayer');
+const particleGlyphs = ['❤️','✨','⭐','💗'];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function spawnParticle(){
+  if (reduceMotion) return;
+  const el = document.createElement('span');
+  el.className = 'particle';
+  el.textContent = particleGlyphs[Math.floor(Math.random()*particleGlyphs.length)];
+  const left = Math.random()*100;
+  const size = 0.8 + Math.random()*1.1;
+  const duration = 9 + Math.random()*8;
+  const drift = (Math.random()*80 - 40) + 'px';
+  el.style.left = left + 'vw';
+  el.style.fontSize = size + 'rem';
+  el.style.setProperty('--drift', drift);
+  el.style.animationDuration = duration + 's';
+  particleLayer.appendChild(el);
+  setTimeout(() => el.remove(), duration*1000 + 200);
+}
+setInterval(spawnParticle, 900);
+for (let i=0;i<6;i++) setTimeout(spawnParticle, i*300);
+
+// ---- message reveal (paragraph by paragraph) ----
+function renderMessage(){
+  const container = document.getElementById('messageLines');
+  container.innerHTML = '';
+  const paragraphs = personalMessage.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  paragraphs.forEach((para, i) => {
+    const p = document.createElement('p');
+    p.textContent = para;
+    p.style.animationDelay = (0.3 + i*0.55) + 's';
+    container.appendChild(p);
+  });
+}
+renderMessage();
+
+// ---- button interaction: heart burst + page transition ----
+const continueBtn = document.getElementById('continueBtn');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+
+function heartBurst(x, y){
+  const glyphs = ['❤️','✨','💗'];
+  for (let i=0;i<10;i++){
+    const h = document.createElement('span');
+    h.className = 'heart-burst';
+    h.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist = 40 + Math.random()*60;
+    h.style.left = x + 'px';
+    h.style.top = y + 'px';
+    h.style.setProperty('--bx', Math.cos(angle)*dist + 'px');
+    h.style.setProperty('--by', (Math.sin(angle)*dist - 40) + 'px');
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 950);
+  }
+}
+
+continueBtn.addEventListener('click', (e) => {
+  continueBtn.classList.add('tapped');
+  const rect = continueBtn.getBoundingClientRect();
+  heartBurst(rect.left + rect.width/2, rect.top + rect.height/2);
+
+  page1.classList.add('fading-out');
+  setTimeout(() => {
+    page1.classList.add('hidden');
+    page2.classList.remove('hidden');
+    page2.classList.add('fading-in');
+    renderMessage();
+  }, 650);
+});
+
+// ---- optional background music ----
+(function setupMusic(){
+  const btn = document.getElementById('musicToggle');
+  const audio = document.getElementById('bgMusic');
+  if (!musicUrl || musicUrl.trim() === "") return; // stays hidden
+  audio.src = musicUrl;
+  btn.classList.remove('hidden');
+  let playing = false;
+  btn.addEventListener('click', () => {
+    if (!playing) { audio.play(); btn.textContent = '🔊'; }
+    else { audio.pause(); btn.textContent = '🔈'; }
+    playing = !playing;
+  });
+})();
+</script>
+</body>
+</html>
